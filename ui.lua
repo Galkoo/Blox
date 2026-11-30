@@ -1,6 +1,6 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/scriptpastebin/Blox-Fruits/refs/heads/main/core.luau"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Galkoo/Blox/refs/heads/main/core.luau"))()
 
-local Window = loadstring(game:HttpGet("https://raw.githubusercontent.com/bloxfruitsnokey/Arcylic/refs/heads/main/Lunar/ui.luau"))().new("Lunar Hub", "by @Lunar")
+local Window = loadstring(game:HttpGet("https://raw.githubusercontent.com/Galkoo/Blox/refs/heads/main/ui.luau"))().new("Lunar Hub", "by @Lunar")
 
 Window:SetToggleKey(Enum.KeyCode.RightControl)
 
