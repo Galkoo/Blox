@@ -17,7 +17,7 @@ getgenv().LoaderAlreadyRan   = true
 --  but is not required to be present.
 --══════════════════════════════════════════════════════════════════════════
 --══════════════════════════════════════════════════════════════════════════
---  GHUB KAITUN V3  ·  CONFIG NORMALIZATION
+--  GALKOO BLOX  ·  CONFIG NORMALIZATION
 --  So that old / misspelled config still runs (never causes an error):
 --    Config.Items.Saber            → Config.Saber            (script reads the top one)
 --    Config.Items.Godhuman         → Config.Items.GodHuman
@@ -99,7 +99,7 @@ pcall(function()
 
     -- ── warning for keys that are not used ─────────────────────────────────
     if cfg["Block Account"] ~= nil or cfg.BlockAccount ~= nil then
-        warn('[Ghub Kaitun V3] Config["Block Account"] is not used by this script (ignored; no error)')
+        warn('[Galkoo Blox] Config["Block Account"] is not used by this script (ignored; no error)')
     end
 
     -- ── one-time summary in the console ────────────────────────────────────
@@ -113,7 +113,7 @@ pcall(function()
         if items.RaceV3 then aktif[#aktif + 1] = "RaceV3" end
         if cfg.Saber then aktif[#aktif + 1] = "Saber" end
         warn(string.format(
-            "[Ghub Kaitun V3] Config: Fps=%s%s | Fragments=%s/%s | Fruit=%s | Item=%s | HopLowPing=%s | HopNearr=%s | LockCamera=%s",
+            "[Galkoo Blox] Config: Fps=%s%s | Fragments=%s/%s | Fruit=%s | Item=%s | HopLowPing=%s | HopNearr=%s | LockCamera=%s",
             tostring(fps.Cap or "default"),
             (cfg.WhiteScreen == true) and " (WhiteScreen)" or "",
             tostring(frag.Enable == true), tostring(frag.Max or "-"),
@@ -511,9 +511,9 @@ do
                     z = math.floor(p.Z),
                 }
                 if opsi("Log", true) then
-                    local teks = "ke " .. math.floor(p.X) .. ", " .. math.floor(p.Y) .. ", " .. math.floor(p.Z)
+                    local teks = "toward " .. math.floor(p.X) .. ", " .. math.floor(p.Y) .. ", " .. math.floor(p.Z)
                     if nama then
-                        teks = "ke " .. nama .. "  (" .. teks:sub(4) .. ")"
+                        teks = "toward " .. nama .. "  (" .. teks:sub(4) .. ")"
                     end
                     KaitunLog("TELEPORT", teks)
                 end
@@ -1076,7 +1076,7 @@ do
                     local o2 = (getgenv().Config or {}).KaitunDrop or {}
                     local sela = (o2.BuahSela ~= false) and (o2.Enable ~= false) and (o2.Fruit ~= false)
                     KaitunLog("SISTEM", "urutan: raid -> quest melee -> " ..
-                        (sela and "BUAH (menyela farming)" or "kolek dekat saja") ..
+                        (sela and "FRUIT (interrupts farming)" or "collect nearby only") ..
                         " -> boss/kata -> farming level")
                 end)
             end
@@ -1186,9 +1186,9 @@ end
 -- remote version is informational only; it no longer kicks the player if the repo changes/blocks
 local v18, v19 = pcall(game.HttpGet, game, "https://raw.githubusercontent.com/tokaruun/VapeHub/refs/heads/main/kaibfver")
 if not v18 then
-    warn("[Ghub Kaitun V3] version check skipped (HttpGet failed)")
+    warn("[Galkoo Blox] version check skipped (HttpGet failed)")
 elseif tostring(v19):gsub("%s+", "") ~= "0.0.1" then
-    warn("[Ghub Kaitun V3] remote version: " .. tostring(v19):gsub("%s+", "") .. " - still continue")
+    warn("[Galkoo Blox] remote version: " .. tostring(v19):gsub("%s+", "") .. " - still continue")
 end
 wait(7)
 do
@@ -1560,7 +1560,7 @@ task.spawn(function()
         end
         (function()
             --══════════════════════════════════════════════════════════════════
-            --  GHUB KAITUN V3  ·  COMPACT UI (mobile friendly)
+            --  GALKOO BLOX  ·  COMPACT UI (mobile friendly)
             --  * Small size (300x266), auto shrinks if screen is narrow.
             --  * NO dark screen / blur / full-screen layer -> joystick,
             --    camera and game buttons can still be touched (no "freeze").
@@ -1639,9 +1639,9 @@ task.spawn(function()
             }
 
             -- icon & channel (Roblox decal, can be changed via Config.UI)
-            local YT_ID = "12623079321"
-            local YT_CHANNEL = "isnahamzah"
-            local YT_URL = "https://www.youtube.com/@isnahamzah?sub_confirmation=1"
+            local YT_ID = ""
+            local YT_CHANNEL = ""
+            local YT_URL = ""
             do
                 local cfgUI = type(GLOBAL.Config) == "table" and GLOBAL.Config.UI or nil
                 if type(cfgUI) == "table" then
@@ -1923,7 +1923,7 @@ task.spawn(function()
             }, LogoBox)
             local LogoFallback = label(LogoBox, {
                 Name = "LogoFallback",
-                Text = "G3",
+                Text = "GB",
                 Size = UDim2.fromScale(1, 1),
                 TextXAlignment = Enum.TextXAlignment.Center,
                 Font = FONT.black,
@@ -1933,7 +1933,7 @@ task.spawn(function()
 
             local Title = label(Header, {
                 Name = "Title",
-                Text = "GHUB KAITUN V3",
+                Text = "GALKOO BLOX",
                 Position = UDim2.fromOffset(40, 3),
                 Size = UDim2.new(1, -78, 0, 15),
                 Font = FONT.black,
@@ -1943,7 +1943,7 @@ task.spawn(function()
 
             local Subtitle = new("TextButton", {
                 Name = "SubscribeText",
-                Text = "Subscribe YT isnahamzah",
+                Text = "",
                 Position = UDim2.fromOffset(40, 18),
                 Size = UDim2.new(1, -78, 0, 12),
                 BackgroundTransparency = 1,
@@ -2800,7 +2800,7 @@ task.spawn(function()
                 end
             end
 
-            -- logo: if the decal failed to load, use the letter "G3"
+            -- logo: if the decal failed to load, use the letters "GB"
             task.delay(4, function()
                 pcall(function()
                     if alive and LogoIcon.IsLoaded == false then
@@ -2811,7 +2811,7 @@ task.spawn(function()
             end)
 
             --────────────────── subscribe ──────────────────
-            local SUB_TEKS = "Subscribe YT isnahamzah"
+            local SUB_TEKS = ""
             local function bukaSubscribe()
                 local ok, hasil = pcall(function()
                     return game:GetService("GuiService"):OpenBrowserWindow(YT_URL)
@@ -2875,7 +2875,7 @@ task.spawn(function()
             track(RowFPS.Activated:Connect(function()
                 local fb = GLOBAL.FPSBoost
                 if type(fb) ~= "table" or not fb.ApplyConfig then
-                    beriCatatan("FPS Boost belum aktif (jalankan FPSBoost.lua)")
+                    beriCatatan("FPS Boost not active (run FPSBoost.lua)")
                     return
                 end
                 local ok, err = pcall(function()
@@ -2911,7 +2911,7 @@ task.spawn(function()
             track(RowCam.Activated:Connect(function()
                 local cam = GLOBAL.KaitunFixedCamera
                 if type(cam) ~= "table" then
-                    beriCatatan("Lock Camera belum aktif")
+                    beriCatatan("Lock Camera not active")
                     return
                 end
                 pcall(function()
@@ -2943,7 +2943,7 @@ task.spawn(function()
                 end
                 local ok, items, err = pcall(function()
                     local svc = RepStorage:FindFirstChild("ItemReplicationService")
-                    assert(svc, "Item replication belum siap")
+                    assert(svc, "Item replication not ready")
                     local irm = require(svc)
                     local keys = require(svc:FindFirstChild("KEYS"))
                     local cfg = require(RepStorage:FindFirstChild("ItemConfig"))
@@ -3214,17 +3214,17 @@ task.spawn(function()
                 ExpRedeem = "Tukar EXP",
                 Trevor = "Trevor",
                 Saber = "Saber",
-                SecondSeaPuzzle = "Puzzle Laut 2",
-                ThirdSeaPuzzle = "Puzzle Laut 3",
+                SecondSeaPuzzle = "Sea 2 Puzzle",
+                ThirdSeaPuzzle = "Sea 3 Puzzle",
                 DragonTalon = "Dragon Talon",
                 Godhuman = "Godhuman",
             }
             local LAUT_NAMA = {
-                [2753915549] = "Laut 1",
-                [79091703265657] = "Laut 2",
-                [4442272183] = "Laut 2",
-                [100117331123089] = "Laut 3",
-                [7449423635] = "Laut 3",
+                [2753915549] = "Sea 1",
+                [79091703265657] = "Sea 2",
+                [4442272183] = "Sea 2",
+                [100117331123089] = "Sea 3",
+                [7449423635] = "Sea 3",
             }
             local SEA_ID = {
                 [2753915549] = 1,
@@ -3349,7 +3349,7 @@ task.spawn(function()
                 if laju > 220 then
                     gerakJenis, gerakSampai = "teleport", sekarang + 2.0
                 elseif laju > 8 then
-                    gerakJenis, gerakSampai = "berjalan", sekarang + 1.5
+                    gerakJenis, gerakSampai = "walking", sekarang + 1.5
                 end
                 if sekarang > gerakSampai then
                     gerakJenis = nil
@@ -3374,7 +3374,7 @@ task.spawn(function()
                     local dst = GLOBAL.KaitunDropStatus
                     if type(dst) == "table" then
                         if dst.Sedang then
-                            dropTeks = "ambil " .. tostring(dst.Sedang)
+                            dropTeks = "picking up " .. tostring(dst.Sedang)
                         elseif (tonumber(dst.Jumlah) or 0) > 0 and (sekarang - (dst.TerakhirWaktu or 0)) <= 8 and dst.Terakhir then
                             dropTeks = "dapat " .. tostring(dst.Terakhir)
                         end
@@ -3404,7 +3404,7 @@ task.spawn(function()
                     end
                 end
                 if mob then
-                    bagian[#bagian + 1] = "melawan " .. mob
+                    bagian[#bagian + 1] = "fighting " .. mob
                 end
                 if dropTeks then
                     bagian[#bagian + 1] = dropTeks
@@ -3413,20 +3413,20 @@ task.spawn(function()
                     bagian[#bagian + 1] = raidTeks
                 end
                 if arah then
-                    bagian[#bagian + 1] = "ke " .. arah
+                    bagian[#bagian + 1] = "toward " .. arah
                 elseif gerakJenis then
                     bagian[#bagian + 1] = gerakJenis
                 end
 
                 if not judul then
                     if mob then
-                        judul = "Menyerang"
+                        judul = "Attacking"
                     elseif raid then
                         judul = "Raid"
                     elseif dropTeks then
-                        judul = "Kolek Drop"
+                        judul = "Collect Drop"
                     elseif arah or gerakJenis then
-                        judul = "Perjalanan"
+                        judul = "Traveling"
                     else
                         judul = "Standby"
                     end
@@ -3436,7 +3436,7 @@ task.spawn(function()
                     bagian[#bagian + 1] = laut
                 end
                 if #bagian == 0 then
-                    bagian[1] = "menunggu instruksi"
+                    bagian[1] = "awaiting instructions"
                 end
 
                 local teks = judul .. " · " .. table.concat(bagian, " · ")
@@ -3489,7 +3489,7 @@ task.spawn(function()
                 local basi = (os.clock() - waktuTerbaik) > 12
                 if basi then
                     local det = deteksiAktifitas()
-                    if not string.find(det, "menunggu instruksi", 1, true) then
+                    if not string.find(det, "awaiting instructions", 1, true) then
                         return det, true
                     end
                 end
@@ -3643,7 +3643,7 @@ task.spawn(function()
                     if not ok then
                         errHUD = errHUD + 1
                         if errHUD <= 3 then
-                            warn("[Ghub Kaitun V3 UI] HUD: " .. tostring(err))
+                            warn("[Galkoo Blox UI] HUD: " .. tostring(err))
                         end
                     end
                     local t0 = os.clock()
@@ -3673,7 +3673,7 @@ task.spawn(function()
     end)
     if not v346 then
         getgenv().__KaitunUIError = tostring(v347)
-        warn("[Ghub Kaitun V3 UI] " .. tostring(v347))
+        warn("[Galkoo Blox UI] " .. tostring(v347))
     else
         getgenv().__KaitunUIError = nil
     end
@@ -4280,7 +4280,7 @@ elseif workspace:GetAttribute("MAP") and (workspace:GetAttribute("MAP") == "Sea3
 else
     v537 = "Main"
     v536 = 1
-    warn("[Ghub Kaitun V3] MAP attribute not recognized: " .. tostring(workspace:GetAttribute("MAP")) .. " - fallback Sea1")
+    warn("[Galkoo Blox] MAP attribute not recognized: " .. tostring(workspace:GetAttribute("MAP")) .. " - fallback Sea1")
 end
 local function v538()
     local v539 = game.Players.LocalPlayer.Data.Level.Value
@@ -11770,19 +11770,19 @@ FunctionsHandler.Trevor:RegisterMethod("Start", function(p2194)
         task.wait(1)
         if tonumber(v2195) == 0 then
             FunctionsHandler.Trevor:Set("IsCompleted", true)
-            alert("[ Trevor ]", "Berhasil kasih fruit ke Trevor! FlamingoAccess sudah terbuka!")
+            alert("[ Trevor ]", "Gave fruit to Trevor! FlamingoAccess is open!")
         end
         return
     elseif type(p2194) == "table" and (p2194.Mode == "FeedStorage") then
         local v2196 = p2194.Fruit
-        alert("[ Trevor ]", "Pakai fruit dari storage: " .. v2196.Name .. " (" .. tostring(v2133[v2196.Name]) .. ")")
+        alert("[ Trevor ]", "Using fruit from storage: " .. v2196.Name .. " (" .. tostring(v2133[v2196.Name]) .. ")")
         FunctionsHandler.Trevor:Set("Fruit", nil)
         ReserveFruit(v2196.Name, 45)
         local v2197
         local v2198 = pcall(function()
             Remotes.CommF_:InvokeServer("LoadFruit", v2196.Name)
             if not EquipFruitById(v2196.Name, 6) then
-                alert("[ Trevor ]", "Gagal ambil " .. v2196.Name .. " dari storage, coba lagi nanti")
+                alert("[ Trevor ]", "Failed to pick up " .. v2196.Name .. " from storage, try again later")
                 return
             end
             Remotes.CommF_:InvokeServer("TalkTrevor", "1")
@@ -11793,7 +11793,7 @@ FunctionsHandler.Trevor:RegisterMethod("Start", function(p2194)
         ReleaseFruit(v2196.Name)
         if v2198 and (tonumber(v2197) == 0) then
             FunctionsHandler.Trevor:Set("IsCompleted", true)
-            alert("[ Trevor ]", "Berhasil kasih fruit ke Trevor! FlamingoAccess sudah terbuka!")
+            alert("[ Trevor ]", "Gave fruit to Trevor! FlamingoAccess is open!")
         end
         RefreshInventory()
         return
@@ -11807,7 +11807,7 @@ FunctionsHandler.Trevor:RegisterMethod("Start", function(p2194)
                 local v2201 = v2143()
                 if v2201 then
                     if v2150(v2201) then
-                        alert("[ Fruit Sniper ]", "Dapat fruit >= 1M: " .. v2201.Name .. "! Mengisi Trevor...")
+                        alert("[ Fruit Sniper ]", "Got fruit >= 1M: " .. v2201.Name .. "! Filling Trevor...")
                         if LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
                             LocalPlayer.Character.Humanoid:EquipTool(v2201)
                             task.wait(0.5)
@@ -11817,10 +11817,10 @@ FunctionsHandler.Trevor:RegisterMethod("Start", function(p2194)
                         local v2202 = Remotes.CommF_:InvokeServer("TalkTrevor", "3")
                         if tonumber(v2202) == 0 then
                             FunctionsHandler.Trevor:Set("IsCompleted", true)
-                            alert("[ Trevor ]", "Berhasil kasih fruit ke Trevor! FlamingoAccess sudah terbuka!")
+                            alert("[ Trevor ]", "Gave fruit to Trevor! FlamingoAccess is open!")
                         end
                     else
-                        alert("[ Fruit Sniper ]", "Dapat fruit < 1M (" .. v2201.Name .. "), simpan ke storage...")
+                        alert("[ Fruit Sniper ]", "Got fruit < 1M (" .. v2201.Name .. "), saving to storage...")
                         StoreLooseFruits()
                         task.wait(1)
                     end
@@ -14035,7 +14035,7 @@ local v2616 = game:GetService("Players")
 local v2618 = getgenv and getgenv() or _G
 local v2643 = {
     Request = function()
-        return nil, "API hop lama sudah dinonaktifkan (pakai Quantum)"
+        return nil, "Old hop API disabled (using Quantum)"
     end,
 }
 local v2644 = v2618.HopApiBaseUrl or "https://api.quantumonyx.cc"
@@ -14196,11 +14196,11 @@ webhook = function()
     local v2695 = v2685("Blox Fruit")
     local v2696 = getgenv().Config and getgenv().Config.Webhook and getgenv().Config.Webhook.Url or ""
     local v2697 = {
-        username = "Ghub Kaitun V3",
+        username = "Galkoo Blox",
         avatar_url = "https://cdn.discordapp.com/attachments/1537499433573289984/1539678659680669716/58f149e9bf546c78ab84e78fcc3ec0c4.png?ex=6a8730fe&is=6a85df7e&hm=e8979c1e11e0e36c84cd550346d8e55d22c3078228149c83b60b2139c0aa170d&",
         embeds = {
             {
-                title = "Ghub Kaitun V3",
+                title = "Galkoo Blox",
                 description = "Name : " .. game.Players.LocalPlayer.Name,
                 color = 11986679,
                 fields = {
